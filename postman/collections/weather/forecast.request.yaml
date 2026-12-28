@@ -1,0 +1,36 @@
+$kind: http-request
+name: Seven-day hourly forecast at example Athens city centre
+method: GET
+url: https://api.open-meteo.com/v1/forecast?latitude=37.9838&longitude=23.7275&hourly=temperature_2m,relative_humidity_2m,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,precipitation_probability,dew_point_2m,wind_gusts_10m,wind_speed_250hPa,wind_speed_300hPa&forecast_days=7&timezone=UTC&timeformat=unixtime&wind_speed_unit=kmh&temperature_unit=celsius
+queryParams:
+  latitude: '37.9838'
+  longitude: '23.7275'
+  hourly: temperature_2m,relative_humidity_2m,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,precipitation_probability,dew_point_2m,wind_gusts_10m,wind_speed_250hPa,wind_speed_300hPa
+  forecast_days: '7'
+  timezone: UTC
+  timeformat: unixtime
+  wind_speed_unit: kmh
+  temperature_unit: celsius
+order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Success', () => pm.response.to.have.status(200));
+      const j = pm.response.json();
+      pm.test('UTC Unix hours, 7 days', () => {
+        pm.expect(j.utc_offset_seconds).to.equal(0);
+        pm.expect(j.hourly.time.length).to.equal(168);
+        pm.expect(j.hourly_units.time).to.equal('unixtime');
+        for (let i=1;i<168;i++) pm.expect(j.hourly.time[i]-j.hourly.time[i-1]).to.equal(3600);
+      });
+      pm.test('All requested series aligned', () => {
+        for (const k of ['temperature_2m','relative_humidity_2m','cloud_cover','cloud_cover_low','cloud_cover_mid','cloud_cover_high','wind_speed_10m','precipitation_probability','dew_point_2m','wind_gusts_10m','wind_speed_250hPa','wind_speed_300hPa']) pm.expect(j.hourly[k].length).to.equal(168);
+      });
+      pm.test('Units and percentage ranges', () => {
+        pm.expect(j.hourly_units.wind_speed_10m).to.equal('km/h');
+        pm.expect(j.hourly_units.temperature_2m).to.equal('°C');
+        pm.expect(j.hourly_units.dew_point_2m).to.equal('°C');
+        for(const k of ['wind_gusts_10m','wind_speed_250hPa','wind_speed_300hPa']) pm.expect(j.hourly_units[k]).to.equal('km/h');
+        for(const k of ['cloud_cover','cloud_cover_low','cloud_cover_mid','cloud_cover_high','precipitation_probability','relative_humidity_2m']) for(const v of j.hourly[k]) if(v!==null)pm.expect(v).to.be.within(0,100);
+      });

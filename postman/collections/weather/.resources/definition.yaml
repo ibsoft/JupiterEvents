@@ -1,0 +1,3 @@
+$kind: collection
+name: JupiterEvents weather contract
+description: Live public provider checks using synthetic example coordinates. No user location or journal data.

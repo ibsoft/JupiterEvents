@@ -1,0 +1,8 @@
+
+org.jupiterevents.JupiterDeviceTest:.
+
+Time: 23.531
+
+OK (1 test)
+
+

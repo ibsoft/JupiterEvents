@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.5.3">
+
+    <issue
+        id="ComposableNaming"
+        severity="Warning"
+        message="Composable functions with a return type should start with a lowercase letter"
+        category="Correctness"
+        priority="3"
+        summary="Incorrect naming for @Composable functions"
+        explanation="@Composable functions without a return type should use similar naming to classes, starting with an uppercase letter and ending with a noun. @Composable functions with a return type should be treated as normal Kotlin functions, starting with a lowercase letter."
+        errorLine1="@Composable internal fun L(en:String,el:String)=if(LocalGreek.current)el else en"
+        errorLine2="                         ~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/WeatherSettings.kt"
+            line="25"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="AutoboxingStateCreation"
+        severity="Hint"
+        message="Prefer `mutableLongStateOf` instead of `mutableStateOf`"
+        category="Performance"
+        priority="3"
+        summary="`State&lt;T>` will autobox values assigned to this state. Use a specialized state type instead."
+        explanation="Calling `mutableStateOf&lt;T>()` when `T` is either backed by a primitive type on the JVM or is a value class results in a state implementation that requires all state values to be boxed. This usually causes an additional allocation for each state write, and adds some additional work to auto-unbox values when reading the value of the state. Instead, prefer to use a specialized primitive state implementation for `Int`, `Long`, `Float`, and `Double` when the state does not need to track null values and does not override the default `SnapshotMutationPolicy`. See `mutableIntStateOf()`, `mutableLongStateOf()`, `mutableFloatStateOf()`, and `mutableDoubleStateOf()` for more information."
+        errorLine1=" var fetched by remember(key){mutableStateOf(if(prefs.getString(&quot;key&quot;,&quot;&quot;)==key)prefs.getLong(&quot;fetched&quot;,0)else 0L)}"
+        errorLine2="                              ~~~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/WeatherSettings.kt"
+            line="65"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        severity="Warning"
+        message="The resource `R.drawable.ic_jupiter` appears to be unused"
+        category="Performance"
+        priority="3"
+        summary="Unused resources"
+        explanation="Unused resources make applications larger and slow down builds.&#xA;&#xA;&#xA;The unused resource check can ignore tests. If you want to include resources that are only referenced from tests, consider packaging them in a test source set instead.&#xA;&#xA;You can include test sources in the unused resource check by setting the system property `lint.unused-resources.include-tests=true`, and to exclude them (usually for performance reasons), use `lint.unused-resources.exclude-tests=true`.&#xA;"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;108dp&quot; android:height=&quot;108dp&quot; android:viewportWidth=&quot;108&quot; android:viewportHeight=&quot;108&quot;>"
+        errorLine2="^">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/res/drawable/ic_jupiter.xml"
+            line="1"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="IconLauncherShape"
+        severity="Warning"
+        message="Launcher icons should not fill every pixel of their square region; see the design guide for details"
+        category="Usability:Icons"
+        priority="6"
+        summary="The launcher icon shape should use a distinct silhouette"
+        explanation="According to the Android Design Guide (https://d.android.com/r/studio-ui/designer/material/iconography) your launcher icons should &quot;use a distinct silhouette&quot;, a &quot;three-dimensional, front view, with a slight perspective as if viewed from above, so that users perceive some depth.&quot;&#xA;&#xA;The unique silhouette implies that your launcher icon should not be a filled square.">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/res/drawable-nodpi/jupiter_brand.jpg"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `String.toUri` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="  listOf(&quot;BAA Jupiter observing guide&quot; to &quot;https://britastro.org/section_information_/jupiter-section-overview/b-a-a-guide-to-observing-jupiter&quot;,&quot;NASA Jupiter facts&quot; to &quot;https://science.nasa.gov/jupiter/jupiter-facts/&quot;,&quot;Cassini PIA04866&quot; to &quot;https://science.nasa.gov/photojournal/cassini-jupiter-portrait/&quot;,&quot;Juno PIA21031&quot; to &quot;https://science.nasa.gov/photojournal/close-up-views-of-jupiters-north-pole/&quot;,&quot;Juno PIA21032&quot; to &quot;https://science.nasa.gov/photojournal/jupiter-down-under/&quot;,&quot;Planetary Events · full original tool&quot; to &quot;https://planetary-events.github.io/?planet=jupiter&amp;lang=en&quot;,&quot;Juno GRS · PIA21775&quot; to &quot;https://science.nasa.gov/photojournal/jupiters-great-red-spot-in-true-color/&quot;,&quot;JUPOS&quot; to &quot;https://jupos.org/&quot;).forEach{(name,url)->TextButton(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}){Text(&quot;$name ↗&quot;)}}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/Atlas.kt"
+            line="102"
+            column="814"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="   Row(Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(&quot;JUPITER EVENTS&quot;,fontSize=22.sp,fontWeight=FontWeight.Bold,letterSpacing=2.sp);Text(&quot;THE AMATEUR’S OBSERVATORY&quot;,fontSize=10.sp,letterSpacing=1.5.sp,color=scheme.secondary)};TextButton(onClick={tab=6}){Text(&quot;⚙&quot;)};TextButton(onClick={red=!red;prefs.edit().putBoolean(&quot;red&quot;,red).apply()}){Text(if(red)&quot;Day UI&quot; else &quot;Red UI&quot;)}}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                        ~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt"
+            line="71"
+            column="393"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="      6->SettingsScreen(site,language,red,onSite={siteEditor=true},onLanguage={language=it;prefs.edit().putString(&quot;language&quot;,it).apply()},onRed={red=it;prefs.edit().putBoolean(&quot;red&quot;,it).apply()},onEquipment={tab=3},onPreset={s->site=s;prefs.edit().putString(&quot;site&quot;,s.name).putString(&quot;lat&quot;,s.latitude.toString()).putString(&quot;lon&quot;,s.longitude.toString()).putString(&quot;elev&quot;,s.elevation.toString()).putString(&quot;zone&quot;,s.zoneId).apply()})"
+        errorLine2="                                                                                           ~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt"
+            line="108"
+            column="92"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="      6->SettingsScreen(site,language,red,onSite={siteEditor=true},onLanguage={language=it;prefs.edit().putString(&quot;language&quot;,it).apply()},onRed={red=it;prefs.edit().putBoolean(&quot;red&quot;,it).apply()},onEquipment={tab=3},onPreset={s->site=s;prefs.edit().putString(&quot;site&quot;,s.name).putString(&quot;lat&quot;,s.latitude.toString()).putString(&quot;lon&quot;,s.longitude.toString()).putString(&quot;elev&quot;,s.elevation.toString()).putString(&quot;zone&quot;,s.zoneId).apply()})"
+        errorLine2="                                                                                                                                                        ~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt"
+            line="108"
+            column="153"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="      6->SettingsScreen(site,language,red,onSite={siteEditor=true},onLanguage={language=it;prefs.edit().putString(&quot;language&quot;,it).apply()},onRed={red=it;prefs.edit().putBoolean(&quot;red&quot;,it).apply()},onEquipment={tab=3},onPreset={s->site=s;prefs.edit().putString(&quot;site&quot;,s.name).putString(&quot;lat&quot;,s.latitude.toString()).putString(&quot;lon&quot;,s.longitude.toString()).putString(&quot;elev&quot;,s.elevation.toString()).putString(&quot;zone&quot;,s.zoneId).apply()})"
+        errorLine2="                                                                                                                                                                                                                                           ~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt"
+            line="108"
+            column="236"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="  if(siteEditor)SiteDialog(site,onDismiss={siteEditor=false}){s->site=s;prefs.edit().putString(&quot;site&quot;,s.name).putString(&quot;lat&quot;,s.latitude.toString()).putString(&quot;lon&quot;,s.longitude.toString()).putString(&quot;elev&quot;,s.elevation.toString()).putString(&quot;zone&quot;,s.zoneId).apply();siteEditor=false}"
+        errorLine2="                                                                        ~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt"
+            line="117"
+            column="73"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="  Button(enabled=valid,onClick={prefs.edit().putString(&quot;aperture&quot;,aperture).putString(&quot;focal&quot;,focal).putString(&quot;barlow&quot;,barlow).putString(&quot;pixel&quot;,pixel).putString(&quot;eyepiece&quot;,eyepiece).apply();onStatus(&quot;Equipment saved on this device.&quot;)}){Text(&quot;Save equipment&quot;)}"
+        errorLine2="                                ~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt"
+            line="195"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="  Button(enabled=note.isNotBlank(),onClick={if(journal.length+note.length>200000){onStatus(&quot;Journal is full. Export it before adding more observations.&quot;)}else{journal=&quot;${time} | ${site.name}\n${note.trim()}\n\n&quot;+journal;prefs.edit().putString(&quot;journal&quot;,journal).apply();note=&quot;&quot;;onStatus(&quot;Observation saved.&quot;)}}){Text(&quot;Save observation&quot;)}"
+        errorLine2="                                                                                                                                                                                                                            ~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt"
+            line="200"
+            column="221"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="  Button(enabled=!loading,onClick={scope.launch{loading=true;error=false;try{val raw=withContext(Dispatchers.IO){WeatherData.fetch(site)};rows=WeatherData.parse(raw);fetched=Instant.now().epochSecond;prefs.edit().putString(&quot;key&quot;,key).putString(&quot;json&quot;,raw).putLong(&quot;fetched&quot;,fetched).apply()}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{loading=false}}}){Text(L(&quot;Refresh forecast&quot;,&quot;Ανανέωση πρόγνωσης&quot;))}"
+        errorLine2="                                                                                                                                                                                                        ~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/WeatherSettings.kt"
+            line="71"
+            column="201"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `String.toUri` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1=" TextButton(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(&quot;https://open-meteo.com/en/docs&quot;)))}){Text(L(&quot;Source &amp; forecast documentation ↗&quot;,&quot;Πηγή και τεκμηρίωση πρόγνωσης ↗&quot;))}"
+        errorLine2="                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="/home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/WeatherSettings.kt"
+            line="90"
+            column="70"/>
+    </issue>
+
+</issues>

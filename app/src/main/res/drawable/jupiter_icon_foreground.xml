@@ -1,0 +1,2 @@
+<!-- Adaptive launchers mask the centre of this full-bleed real Hubble photo. No padding. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@drawable/jupiter_full_disk" android:gravity="fill" android:filter="true"/>

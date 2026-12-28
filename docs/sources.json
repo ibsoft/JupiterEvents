@@ -1,0 +1,114 @@
+{
+  "retrieved": "2026-12-28",
+  "sources": [
+    {
+      "id": "astronomy",
+      "name": "Astronomy Engine 2.1.19",
+      "url": "https://github.com/cosinekitty/astronomy/tree/v2.1.19",
+      "license": "MIT; bundled notice",
+      "scope": "Offline planetary and Galilean vectors",
+      "sha256": "b698f7564fdbd6db78fa5777778c2538b377c1506470dfaa5669c57399c81c9a"
+    },
+    {
+      "id": "mars-foundation",
+      "name": "IBSoft MarsEvents",
+      "url": "https://github.com/ibsoft/MarsEvents",
+      "commit": "6cad432889154d20d50212e04591e4af63a1effa",
+      "scope": "User-directed reuse of astronomy adapter, Gradle tooling and retained JPL fixtures; no generalized licence grant inferred"
+    },
+    {
+      "id": "horizons-moons",
+      "name": "NASA/JPL Horizons jup365 vectors",
+      "url": "https://github.com/cosinekitty/astronomy/tree/master/generate/jupiter_moons/horizons",
+      "archiveCommit": "865d3da7d8112bbc7911238052c6af4aaf877181",
+      "frame": "Jovicentric geometric ICRF, AU; TDB",
+      "scope": "Independent benchmark values; no website artwork",
+      "files": {
+        "jm0.txt": "50d18cf6fdb545987146faed5a57ae053fe868d03b15004004958f85d4ab975b",
+        "jm1.txt": "b4353bce9e146bf93a21e35f8fa0d222d791932aa5b075a58d7965f579268493",
+        "jm2.txt": "a5dc8169ff2b573d01b89efa04f620a0c17e8d59999c0e3a483f247f05a8a38a",
+        "jm3.txt": "042bfa92f66a63e8c3a7e697f95853b78a202989c725cb30dc05616b943cee30"
+      }
+    },
+    {
+      "id": "nasa-facts",
+      "name": "NASA Jupiter facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "scope": "Paraphrased guide, linked attribution"
+    },
+    {
+      "id": "juno-shape",
+      "name": "NASA Juno shape update 2026",
+      "url": "https://science.nasa.gov/blogs/science-news/2026/02/04/nasas-juno-mission-redefines-size-shape-of-jupiter/",
+      "scope": "Explains newer shape measurement; not applied to model"
+    },
+    {
+      "id": "reference",
+      "name": "Planetary Events",
+      "url": "https://planetary-events.github.io/?planet=jupiter&lang=en",
+      "scope": "Functional reference only; no code/assets/datasets redistributed"
+    },
+    {
+      "id": "official-catalogue",
+      "name": "SE-OP/LTE Solar System Portal",
+      "url": "https://ssp.imcce.fr/forms/satellites-events",
+      "scope": "Private educational Galilean catalogue 2026–2030",
+      "provenance": "catalogue-provenance.json",
+      "terms": "https://ssp.imcce.fr/forms/legal-notice"
+    },
+    {
+      "id": "weather",
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/en/docs",
+      "license": "CC BY 4.0 data; free API noncommercial",
+      "scope": "Explicit refresh hourly model forecast"
+    },
+    {
+      "id": "baa",
+      "name": "BAA Guide to Observing Jupiter",
+      "url": "https://britastro.org/section_information_/jupiter-section-overview/b-a-a-guide-to-observing-jupiter",
+      "scope": "Terminology and observing background; original bilingual prose"
+    },
+    {
+      "id": "PIA04866",
+      "name": "Cassini 2000-12-29",
+      "asset": "jupiter-cassini.jpg",
+      "credit": "NASA/JPL/Space Science Institute",
+      "url": "https://science.nasa.gov/photojournal/cassini-jupiter-portrait/",
+      "sha256": "7a8f3a1a3c5b3c1e36bfa8f9af9a7d848723b53c71cfbe48d0965a26da8cadf0"
+    },
+    {
+      "id": "PIA21031",
+      "name": "JunoCam 2016-08-27 north",
+      "asset": "jupiter-north.jpg",
+      "credit": "NASA/JPL-Caltech/SwRI/MSSS",
+      "url": "https://science.nasa.gov/photojournal/close-up-views-of-jupiters-north-pole/",
+      "sha256": "7f2d000c8041b5f5d9792ccadaba27227b7ec00fbb2626e2981584c8ad7f0f86"
+    },
+    {
+      "id": "PIA21032",
+      "name": "JunoCam 2016-08-27 south",
+      "asset": "jupiter-south.jpg",
+      "credit": "NASA/JPL-Caltech/SwRI/MSSS",
+      "url": "https://science.nasa.gov/photojournal/jupiter-down-under/",
+      "sha256": "f496b3e082981d07cb76ddb2f0044e3bf7517ad7e0b28e713085eedbd22214aa"
+    },
+    {
+      "id": "PIA21775",
+      "name": "JunoCam 2017-07-11 UTC",
+      "asset": "jupiter-grs.jpg",
+      "credit": "NASA/JPL-Caltech/SwRI/MSSS/Björn Jónsson",
+      "url": "https://science.nasa.gov/photojournal/jupiters-great-red-spot-in-true-color/",
+      "sha256": "81819cd8813b4856645934d878c93b5d86da117ee665c543fb446c1c44bb7e4e"
+    },
+    {
+      "id": "hubble-2019-full-disk",
+      "name": "Hubble visible-light Jupiter, 27 June 2019",
+      "url": "https://science.nasa.gov/asset/hubble/jupiter-2019/",
+      "credit": "NASA, ESA, A. Simon (Goddard Space Flight Center), M.H. Wong (University of California, Berkeley)",
+      "asset": "res/drawable-nodpi/jupiter_full_disk.png",
+      "sha256": "f377ee5ba6f341ac9fc728563724b65220573e70b75c0e703e96a8229c8bcf4f",
+      "scope": "Unmodified photograph, scaled inside padded adaptive icon and splash drawables; no synthetic globe"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+No authorization data found. Please use the `postman login` command.
+Refer:https://learning.postman.com/docs/postman-cli/postman-cli-options/#postman-login
+
+Running your collection...
+postman
+
+JupiterEvents weather contract
+
+Root Seven-day hourly forecast at example Athens city centre
+
+  GET https://api.open-meteo.com/v1/forecast?latitude=37.9838&longitude=23.7275&hourly=temperature_2m,relative_humidity_2m,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,precipitation_probability&forecast_days=7&timezone=UTC&timeformat=unixtime&wind_speed_unit=kmh&temperature_unit=celsius [200 OK, 2.22 KB, 519 ms]
+  Pass  Success
+  Pass  UTC Unix hours, 7 days
+  Pass  All requested series aligned
+  Pass  Units and percentage ranges
+
+------------------------------------------------------------------------
+|                         |             executed |              failed |
+--------------------------+----------------------+----------------------
+|              iterations |                    1 |                   0 |
+--------------------------+----------------------+----------------------
+|                requests |                    1 |                   0 |
+--------------------------+----------------------+----------------------
+|            test-scripts |                    1 |                   0 |
+--------------------------+----------------------+----------------------
+|      prerequest-scripts |                    0 |                   0 |
+--------------------------+----------------------+----------------------
+|              assertions |                    4 |                   0 |
+------------------------------------------------------------------------
+| total run duration: 2.6 s                                            |
+------------------------------------------------------------------------
+| total data received: 1.91 KB (approx)                                |
+------------------------------------------------------------------------
+| average response time: 519 ms [min: 519 ms, max: 519 ms, s.d.: 0 us] |
+------------------------------------------------------------------------

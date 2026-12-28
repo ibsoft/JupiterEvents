@@ -1,0 +1,11 @@
+{
+  "source": "https://planetary-events.github.io/?planet=jupiter&lang=en",
+  "retrieved": "2026-12-28",
+  "private_snapshot_sha256": "b3342ddf7bf1979dd3316a9fecdcb2a43f8773b63a4999430cded0b7020483ad",
+  "private_snapshot_bytes": 5481010,
+  "redistributed_in_apk": false,
+  "original_event_data_generated": "2026-11-30",
+  "original_event_season": "2026\u20132027",
+  "host_origin": "https://jupiterevents.local/",
+  "model_functions_modified": false
+}

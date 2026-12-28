@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.jupiterevents.core.CatalogueTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-28T11:18:29.195Z" hostname="unx001" time="1.722">
+  <properties/>
+  <testcase name="coverageAndContacts" classname="org.jupiterevents.core.CatalogueTest" time="1.371"/>
+  <testcase name="officialMutualRecordPreservesUtcAndBodies" classname="org.jupiterevents.core.CatalogueTest" time="0.343"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

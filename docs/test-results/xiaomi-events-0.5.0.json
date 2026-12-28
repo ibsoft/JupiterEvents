@@ -1,0 +1,27 @@
+{
+  "device": "Xiaomi 2412DPC0AG",
+  "version": "0.5.0",
+  "calendarCanvasWidth": 1053,
+  "filteredListRows": 41,
+  "selectedEventKind": "EC",
+  "eventCanvasWidths": [
+    640,
+    560
+  ],
+  "visibleCredit": "Xavier Meex and Ioannis (Yannis) A. Bouhras",
+  "capturedJavaScriptErrors": [],
+  "eventsOnlyVisiblePanels": [
+    "Events calendar",
+    "List of events"
+  ],
+  "hiddenSectionHeights": {
+    "Tonight": 0,
+    "Forecast": 0,
+    "Settings": 0,
+    "header": 0,
+    "footer": 0
+  },
+  "scrollTopShows": "Events calendar",
+  "restoredTonightCanvasCssWidth": 326,
+  "creditsLocation": "Tonight footer"
+}

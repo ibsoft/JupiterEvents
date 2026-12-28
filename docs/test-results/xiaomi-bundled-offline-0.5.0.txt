@@ -1,0 +1,10 @@
+{
+  "origin": "jupiterevents.local",
+  "advanced": true,
+  "dateChanged": true,
+  "expanded": true,
+  "canvases": true,
+  "rowRemoved": true,
+  "errors": []
+}
+PASS: Xiaomi WebView networking disabled; local cold reload, controls and graphs work.

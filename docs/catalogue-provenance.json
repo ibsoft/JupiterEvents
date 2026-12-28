@@ -1,0 +1,73 @@
+{
+  "retrieved": "2026-12-28",
+  "coverage": [
+    "2026-01-01T00:00:00Z",
+    "2031-01-01T00:00:00Z"
+  ],
+  "sources": [
+    {
+      "self": "https://opale.imcce.fr/api/v1/phenomena/satellites/599?date=2026-01-01T00:00:00.000&nbd=365&timescale=UTC&calendar=gregorian&theory=INPOP19A,NOE-5-2021,NOE-6-2018,PHOEBE-2020,NOE-7-2013"
+    },
+    {
+      "timescale": "UTC",
+      "year": 2027,
+      "links": [
+        "https://opale.imcce.fr/api/v1/phenomena/satellites/599?date=2027-01-01T00:00:00.000&nbd=120&timescale=UTC&calendar=gregorian&theory=INPOP19A,NOE-5-2021,NOE-6-2018,PHOEBE-2020,NOE-7-2013",
+        "https://opale.imcce.fr/api/v1/phenomena/satellites/599?date=2027-05-01T00:00:00.000&nbd=123&timescale=UTC&calendar=gregorian&theory=INPOP19A,NOE-5-2021,NOE-6-2018,PHOEBE-2020,NOE-7-2013",
+        "https://opale.imcce.fr/api/v1/phenomena/satellites/599?date=2027-09-01T00:00:00.000&nbd=122&timescale=UTC&calendar=gregorian&theory=INPOP19A,NOE-5-2021,NOE-6-2018,PHOEBE-2020,NOE-7-2013"
+      ]
+    },
+    {
+      "self": "https://opale.imcce.fr/api/v1/phenomena/satellites/599?date=2028-01-01T00:00:00.000&nbd=365&timescale=UTC&calendar=gregorian&theory=INPOP19A,NOE-5-2021,NOE-6-2018,PHOEBE-2020,NOE-7-2013"
+    },
+    {
+      "self": "https://opale.imcce.fr/api/v1/phenomena/satellites/599?date=2028-12-31T00:00:00.000&nbd=1&timescale=UTC&calendar=gregorian&theory=INPOP19A,NOE-5-2021,NOE-6-2018,PHOEBE-2020,NOE-7-2013"
+    },
+    {
+      "self": "https://opale.imcce.fr/api/v1/phenomena/satellites/599?date=2029-01-01T00:00:00.000&nbd=365&timescale=UTC&calendar=gregorian&theory=INPOP19A,NOE-5-2021,NOE-6-2018,PHOEBE-2020,NOE-7-2013"
+    },
+    {
+      "timescale": "UTC",
+      "year": 2030,
+      "links": [
+        "https://opale.imcce.fr/api/v1/phenomena/satellites/599?date=2030-01-01T00:00:00.000&nbd=120&timescale=UTC&calendar=gregorian&theory=INPOP19A,NOE-5-2021,NOE-6-2018,PHOEBE-2020,NOE-7-2013",
+        "https://opale.imcce.fr/api/v1/phenomena/satellites/599?date=2030-05-01T00:00:00.000&nbd=123&timescale=UTC&calendar=gregorian&theory=INPOP19A,NOE-5-2021,NOE-6-2018,PHOEBE-2020,NOE-7-2013",
+        "https://opale.imcce.fr/api/v1/phenomena/satellites/599?date=2030-09-01T00:00:00.000&nbd=122&timescale=UTC&calendar=gregorian&theory=INPOP19A,NOE-5-2021,NOE-6-2018,PHOEBE-2020,NOE-7-2013"
+      ]
+    }
+  ],
+  "checks": {
+    "2026": {
+      "records": 2606,
+      "mutual": 224,
+      "sha256_raw": "75646f2b2a393fa8f99945ab50496ee66d0486fda879cf76d12ff85d817c75ef"
+    },
+    "2027": {
+      "records": 2424,
+      "mutual": 58,
+      "sha256_raw": "24e2c4e275dad4730d50f140aed89ea67d9f1f5e8d947209b9f4eea4e5ca4a4f"
+    },
+    "2028": {
+      "records": 2308,
+      "mutual": 0,
+      "sha256_raw": "cd2de4c95ab5f2c7e99991ffb6f11461cc11ed3f4a60f19e323332a88657c368"
+    },
+    "2028-extra": {
+      "records": 8,
+      "mutual": 0,
+      "sha256_raw": "9b45c83e82a214822aa495065b71a680b4fbc8766d4b7a9233b707f48190c1ae"
+    },
+    "2029": {
+      "records": 2236,
+      "mutual": 0,
+      "sha256_raw": "652b12abd43681d584c4fc13847c3b985b971cd36cf80e84b759033476be6db7"
+    },
+    "2030": {
+      "records": 2236,
+      "mutual": 0,
+      "sha256_raw": "98b4f74098234119a7280f6cf175751dd76129205e2030bd6d71a0cc578653b9"
+    }
+  },
+  "deduplicatedRecords": 11818,
+  "tsvSha256": "ffb51d6c790a95812df10266576e53480eab0bcbf93e563d11e5720d79d759ee"
+}

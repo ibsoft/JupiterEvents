@@ -1,0 +1,15 @@
+{
+  "version": "0.5.1",
+  "tonightHiddenSections": [
+    "sec-phenomenes",
+    "sec-reglages"
+  ],
+  "tonightHiddenButtons": [
+    "phen",
+    "regl"
+  ],
+  "tonightCanvasCssWidth": 326,
+  "eventsCalendarAndListVisible": true,
+  "originalSettingsControlsVisible": true,
+  "javascriptErrors": []
+}
