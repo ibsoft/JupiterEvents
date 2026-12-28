@@ -56,6 +56,6 @@ Settings embeds the original observing location, display thresholds, event filte
 ## APK and screenshots
 
 - [Latest tested APK and checksum](release/README.md)
-- [Ten Xiaomi screenshots](screenshot/README.md)
+- [Xiaomi screenshots, including the updated splash](screenshot/README.md)
 
 Version 0.6.1 connects English, Greek, French and Spanish throughout the native and bundled-tool screens. Greek translations, including graph labels, are bundled for offline use.

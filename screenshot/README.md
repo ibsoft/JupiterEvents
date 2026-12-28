@@ -1,6 +1,10 @@
 # JupiterEvents screenshots
 
-Ten new, unedited screenshots captured from the Xiaomi on 28 December 2026 using version 0.6.0 (12). Weather views show the saved forecast; astronomical dates and locations are visible in the app.
+The updated splash screenshot shows version 0.6.1 (13), with four equal frames fitting on screen, captured from the Xiaomi on 28 December 2026.
+
+[View updated splash screen](00-splash.png)
+
+The ten functionality screenshots below were captured from the Xiaomi on 28 December 2026 using version 0.6.0 (12). Weather views show the saved forecast; astronomical dates and locations are visible in the app.
 
 1. [Jupiter tonight](01-tonight-jupiter.png)
 2. [Night events, altitude and observing conditions](02-altitude-events-moons.png)
