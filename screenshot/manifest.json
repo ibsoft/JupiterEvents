@@ -1,15 +1,24 @@
 {
   "captured": "2026-12-28",
   "device": "Xiaomi 2412DPC0AG",
-  "app_version": "0.6.0 (12)",
   "screenshots": [
+    {
+      "file": "00-splash.png",
+      "dimensions": [
+        1220,
+        2712
+      ],
+      "sha256": "4910a632fd9cba4e7436a542dbd8355f046bf70404407db0d660bfdedbe32e73",
+      "app_version": "0.6.1 (13)"
+    },
     {
       "file": "01-tonight-jupiter.png",
       "dimensions": [
         1220,
         2712
       ],
-      "sha256": "6c5806429f66fba872e646c88f5cb434a73e0323f1d8c9294ce9c918fca1c457"
+      "sha256": "6c5806429f66fba872e646c88f5cb434a73e0323f1d8c9294ce9c918fca1c457",
+      "app_version": "0.6.0 (12)"
     },
     {
       "file": "02-altitude-events-moons.png",
@@ -17,7 +26,8 @@
         1220,
         2712
       ],
-      "sha256": "3dde260f5cabbe494ebadb833eddc255f96bbbe5c31f0a74f8c7b029fb687445"
+      "sha256": "3dde260f5cabbe494ebadb833eddc255f96bbbe5c31f0a74f8c7b029fb687445",
+      "app_version": "0.6.0 (12)"
     },
     {
       "file": "03-events-calendar-2030.png",
@@ -25,7 +35,8 @@
         1220,
         2712
       ],
-      "sha256": "9b5d6f7516401aeca129ec47390bcc225b723ac536e21301b113bcb72fdbb567"
+      "sha256": "9b5d6f7516401aeca129ec47390bcc225b723ac536e21301b113bcb72fdbb567",
+      "app_version": "0.6.0 (12)"
     },
     {
       "file": "04-events-list-2030.png",
@@ -33,7 +44,8 @@
         1220,
         2712
       ],
-      "sha256": "743c9fc212c942a759aeefc6378a4c162ad44362a20a6203acda97c47d791455"
+      "sha256": "743c9fc212c942a759aeefc6378a4c162ad44362a20a6203acda97c47d791455",
+      "app_version": "0.6.0 (12)"
     },
     {
       "file": "05-weather-daily-forecast.png",
@@ -41,7 +53,8 @@
         1220,
         2712
       ],
-      "sha256": "bec3c92080b6412b804129d5605f6b78863cdabce14098fed4972ae377e697d8"
+      "sha256": "bec3c92080b6412b804129d5605f6b78863cdabce14098fed4972ae377e697d8",
+      "app_version": "0.6.0 (12)"
     },
     {
       "file": "06-weather-temperature-clouds.png",
@@ -49,7 +62,8 @@
         1220,
         2712
       ],
-      "sha256": "6373aefb5fcc215d53cf9bc7a343b7381f3ac895c29b840bd64130a9ad39aa83"
+      "sha256": "6373aefb5fcc215d53cf9bc7a343b7381f3ac895c29b840bd64130a9ad39aa83",
+      "app_version": "0.6.0 (12)"
     },
     {
       "file": "07-weather-jetstream-humidity.png",
@@ -57,7 +71,8 @@
         1220,
         2712
       ],
-      "sha256": "7a9b3c941c134b2cee53ec843cc7db802ab1418b4068bba9c6c306921c23e150"
+      "sha256": "7a9b3c941c134b2cee53ec843cc7db802ab1418b4068bba9c6c306921c23e150",
+      "app_version": "0.6.0 (12)"
     },
     {
       "file": "08-weather-hourly-details.png",
@@ -65,7 +80,8 @@
         1220,
         2712
       ],
-      "sha256": "1b5f4e36592c7b3946a4faf1d8fb046d6f96e43f5ec1d55e2940b9fc8b64a6ae"
+      "sha256": "1b5f4e36592c7b3946a4faf1d8fb046d6f96e43f5ec1d55e2940b9fc8b64a6ae",
+      "app_version": "0.6.0 (12)"
     },
     {
       "file": "09-atlas-great-red-spot.png",
@@ -73,7 +89,8 @@
         1220,
         2712
       ],
-      "sha256": "9d60e7dc3096e02d4573baaf7c1f725286045f797b68c5770c6b403d73681329"
+      "sha256": "9d60e7dc3096e02d4573baaf7c1f725286045f797b68c5770c6b403d73681329",
+      "app_version": "0.6.0 (12)"
     },
     {
       "file": "10-original-observing-settings.png",
@@ -81,7 +98,8 @@
         1220,
         2712
       ],
-      "sha256": "48b1bbdd2c8547ecf397a811d7bc73e1c76764c35946c8cc463f8be5a24dadea"
+      "sha256": "48b1bbdd2c8547ecf397a811d7bc73e1c76764c35946c8cc463f8be5a24dadea",
+      "app_version": "0.6.0 (12)"
     }
   ]
 }
