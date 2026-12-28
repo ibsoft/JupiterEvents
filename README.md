@@ -2,7 +2,7 @@
 
 Native Kotlin/Jetpack Compose Jupiter companion based on the offline astronomy foundation of [IBSoft MarsEvents](https://github.com/ibsoft/MarsEvents). Separate package `org.jupiterevents` installs beside MarsEvents. This is a private educational test edition.
 
-## Included in 0.6.0
+## Included in 0.6.1
 
 - The Tonight screen is the original Planetary Events interface bundled in the APK: original textured globe, altitude/conditions graph, night-event timeline, satellite configuration, sliders, speed/play/stop/live controls, fullscreen charts and event animations. It works on a fresh install offline; no website download or separate full-tool button. The original source is preserved, with a small Android export/network adapter.
 - The duplicate planet/language/night-vision row is hidden, as requested; language and red mode stay in native Settings.
@@ -57,3 +57,5 @@ Settings embeds the original observing location, display thresholds, event filte
 
 - [Latest tested APK and checksum](release/README.md)
 - [Ten Xiaomi screenshots](screenshot/README.md)
+
+Version 0.6.1 connects English, Greek, French and Spanish throughout the native and bundled-tool screens. Greek translations, including graph labels, are bundled for offline use.

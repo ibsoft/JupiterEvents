@@ -366,5 +366,12 @@
   "Save": "Enregistrer",
   "Set a dated System II longitude to calculate local transit markers. No current longitude is assumed.": "Définissez une longitude datée en Système II pour calculer les passages locaux. Aucune longitude actuelle n’est supposée.",
   "Set feature longitudes": "Définir les longitudes des structures",
-  "West longitude in System II, 0–360°. Leave blank to disable. Drift is degrees per day; positive westward. Zero assumes no drift.": "Longitude ouest en Système II, 0–360°. Vide pour désactiver. Dérive en degrés par jour, positive vers l’ouest. Zéro suppose aucune dérive."
+  "West longitude in System II, 0–360°. Leave blank to disable. Drift is degrees per day; positive westward. Zero assumes no drift.": "Longitude ouest en Système II, 0–360°. Vide pour désactiver. Dérive en degrés par jour, positive vers l’ouest. Zéro suppose aucune dérive.",
+  "Observing settings": "Réglages d’observation",
+  "Observing location, event filters & feature longitudes": "Lieu, filtres des événements et longitudes des formations",
+  "Jupiter Events": "Événements de Jupiter",
+  "Planetary Events · with help from Claude (Anthropic) · original version 27 December 2026": "Planetary Events · avec l’aide de Claude (Anthropic) · version originale du 27 décembre 2026",
+  "Data: IMCCE / Observatoire de Paris (MULTI-SAT, Galilean satellite phenomena ephemerides) · BAA / JUPOS (Great Red Spot) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · E5 theory (Lieske) and methods of J. Meeus": "Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus",
+  "Surface maps: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)": "Cartes de surface : Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong ; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0 ; ItzImcool, CC BY 4.0 ; J. van Vliet, CC BY-SA ; FarGetaNik, CC BY-NC-SA)",
+  "← Settings": "← Réglages"
 }

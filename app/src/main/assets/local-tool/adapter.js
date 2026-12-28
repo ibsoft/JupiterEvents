@@ -7,6 +7,13 @@
     /* Keep mobile navigation geometry stable while the original scroll listener runs. */
     html:not(.jupiterEvents):not(.jupiterControls):not(.jupiterForecast){--navH:var(--jupiterNavHeight,48px)!important}
     #pevNav,#pevNav.hid{transform:none!important;transition:none!important}
+    #jnPanel>h2{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:baseline}
+    #jnPanel>h2>br{display:none!important}
+    #jnH{grid-column:1;min-width:0}
+    #jupiterNightDate{grid-column:2;font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}
+    #jnPanel #jnTitle{grid-column:1/-1;display:block!important;margin:0!important;font-weight:400;line-height:1.55}
+    #jnPanel #jnNow{grid-column:1/-1;justify-self:start;margin:0!important}
+    #jnPanel #jnNow[style*="visibility: hidden"]{display:none!important}
     #sec-ce-soir .jnslider{position:relative!important;top:auto!important}
     #pevNav .pvL,#pevNav .pvR{display:none!important}
     footer.foot,#sec-ce-soir>.pevSecH{display:none!important}
@@ -40,7 +47,7 @@
   window.fetch = (input, options) => {
     const url = new URL(typeof input === 'string' ? input : input.url, location.href);
     if (url.hostname === 'api.open-meteo.com' && Date.now() >= forecastUntil)
-      return Promise.reject(new TypeError('Forecast refresh required'));
+      return Promise.reject(new TypeError(jupiterText('Forecast refresh required')));
     return originalFetch(input, options);
   };
   window.__localErrors = [];
@@ -49,12 +56,12 @@
   async function save(url, name) {
     try {
       const blob = await (await fetch(url)).blob();
-      if (blob.size > 100 * 1024 * 1024) throw Error('Export exceeds 100 MB');
-      if (!LocalExport.begin(name || 'jupiter-export', blob.type || 'application/octet-stream')) throw Error('Another export is pending');
+      if (blob.size > 100 * 1024 * 1024) throw Error(jupiterText('Export exceeds 100 MB'));
+      if (!LocalExport.begin(name || 'jupiter-export', blob.type || 'application/octet-stream')) throw Error(jupiterText('Another export is pending'));
       for (let offset = 0; offset < blob.size; offset += 32768) {
         const bytes = new Uint8Array(await blob.slice(offset, offset + 32768).arrayBuffer());
         let chunk = ''; for (const byte of bytes) chunk += String.fromCharCode(byte);
-        if (!LocalExport.chunk(btoa(chunk))) throw Error('Export could not be written');
+        if (!LocalExport.chunk(btoa(chunk))) throw Error(jupiterText('Export could not be written'));
       }
       LocalExport.finish();
     } catch (e) { LocalExport.cancel(); alert(String(e)); }
@@ -82,13 +89,27 @@
     };
     if (navigation) new ResizeObserver(measureNavigation).observe(navigation);
     measureNavigation();
+    // Keep the title/date on one row; a hidden return-to-tonight button must not reserve space.
+    const nightDate=document.createElement('span');nightDate.id='jupiterNightDate';
+    document.getElementById('jnH').after(nightDate);
+    window.jupiterFormatNightHeading=()=>{
+      if(typeof JN==='undefined'||JN.A==null)return;
+      const zone=TMODE==='ut'?'UTC':SITE.tz;
+      const fmt=new Intl.DateTimeFormat(LANG,{timeZone:zone,day:'numeric',month:'short'});
+      nightDate.textContent=fmt.formatRange(new Date(JN.A+3600000),new Date(JN.A+DAY-3600000));
+      const subtitle=document.getElementById('jnTitle');
+      if(subtitle.textContent.startsWith('— '))subtitle.textContent=subtitle.textContent.split(' · ').slice(1).join(' · ');
+    };
+    const setNight=window.jnSet;
+    if(typeof setNight==='function')window.jnSet=function(...args){const result=setNight.apply(this,args);jupiterFormatNightHeading();return result;};
+    jupiterFormatNightHeading();
     const tonightBody = document.querySelector('#sec-ce-soir>.pevSecB');
     const conditions = document.getElementById('tonPanel');
     if (tonightBody && conditions) tonightBody.appendChild(conditions);
     const drawForecast = window.renderWx;
     if (typeof drawForecast === 'function') window.renderWx = function(loading) {
       if (Date.now() >= forecastUntil && !wxValid())
-        WXERR = ({fr:'Prévisions enregistrées indisponibles. Ouvrez Météo et actualisez les prévisions.',es:'No hay pronóstico guardado. Abre Tiempo y actualiza el pronóstico.'})[LANG] || 'No saved forecast. Open Weather and refresh the forecast.';
+        WXERR = ({fr:'Prévisions enregistrées indisponibles. Ouvrez Météo et actualisez les prévisions.',es:'No hay pronóstico guardado. Abre Tiempo y actualiza el pronóstico.'})[LANG] || jupiterText('No saved forecast. Open Weather and refresh the forecast.');
       return drawForecast(loading);
     };
     const loadForecast = window.wxLoad;
@@ -102,7 +123,7 @@
       const siteLabel = document.createElement('p'); siteLabel.id='jupiterForecastSite';
       siteLabel.textContent = SITE.name+' · '+SITE.lat.toFixed(4)+'°, '+SITE.lon.toFixed(4)+'° · '+SITE.tz;
       const refresh = document.createElement('button'); refresh.id='jupiterRefresh'; refresh.className='btn';
-      refresh.textContent=({fr:'↻ Actualiser les prévisions',es:'↻ Actualizar pronóstico'})[LANG]||'↻ Refresh forecasts';
+      refresh.textContent=({fr:'↻ Actualiser les prévisions',es:'↻ Actualizar pronóstico'})[LANG]||jupiterText('↻ Refresh forecasts');
       refresh.onclick=()=>wxLoad(true);
       toolbar.append(siteLabel,refresh); forecastPanel.prepend(toolbar);
     }

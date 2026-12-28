@@ -73,5 +73,5 @@ internal fun translate(text:String):String {
  return s
 }
 @Composable internal fun Text(text:String,modifier:Modifier=Modifier,color:Color=Color.Unspecified,fontSize:TextUnit=TextUnit.Unspecified,fontWeight:FontWeight?=null,letterSpacing:TextUnit=TextUnit.Unspecified,style:TextStyle=LocalTextStyle.current){
- androidx.compose.material3.Text(if(LocalGreek.current)translate(text)else Languages.text(androidx.compose.ui.platform.LocalContext.current,text,LocalLanguage.current),modifier,color=color,fontSize=fontSize,fontWeight=fontWeight,letterSpacing=letterSpacing,style=style)
+ androidx.compose.material3.Text(if(LocalGreek.current)translate(Languages.text(androidx.compose.ui.platform.LocalContext.current,text,"el"))else Languages.text(androidx.compose.ui.platform.LocalContext.current,text,LocalLanguage.current),modifier,color=color,fontSize=fontSize,fontWeight=fontWeight,letterSpacing=letterSpacing,style=style)
 }

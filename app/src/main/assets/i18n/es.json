@@ -175,7 +175,7 @@
   "Observation time": "Hora de observación",
   "Observing site": "Lugar de observación",
   "Off disk": "Fuera del disco",
-  "Offline astronomy • optional online weather": "Astronomía sin conexión • tiempo en línea opcional",
+  "Offline astronomy • optional online weather": "Astronomía sin conexión • meteorología en línea opcional",
   "Offline ephemeris · manual observing site": "Efemérides sin conexión · lugar manual",
   "Offline geocentric UTC catalogue: Io, Europa, Ganymede and Callisto. Includes planet–moon events and genuine mutual occultations/eclipses. Local visibility is evaluated at the start; it does not guarantee visibility throughout.": "Catálogo geocéntrico UTC sin conexión: Ío, Europa, Ganímedes y Calisto. Eventos planeta-satélite y ocultaciones/eclipses mutuos reales. La visibilidad local se evalúa al inicio y no se garantiza durante todo el evento.",
   "Offline tool ready.": "Herramienta sin conexión lista.",
@@ -366,5 +366,12 @@
   "Save": "Guardar",
   "Set a dated System II longitude to calculate local transit markers. No current longitude is assumed.": "Establece una longitud fechada del Sistema II para calcular los pasos locales. No se presupone ninguna longitud actual.",
   "Set feature longitudes": "Establecer longitudes de las estructuras",
-  "West longitude in System II, 0–360°. Leave blank to disable. Drift is degrees per day; positive westward. Zero assumes no drift.": "Longitud oeste del Sistema II, 0–360°. Deja vacío para desactivar. Deriva en grados por día, positiva hacia el oeste. Cero supone que no hay deriva."
+  "West longitude in System II, 0–360°. Leave blank to disable. Drift is degrees per day; positive westward. Zero assumes no drift.": "Longitud oeste del Sistema II, 0–360°. Deja vacío para desactivar. Deriva en grados por día, positiva hacia el oeste. Cero supone que no hay deriva.",
+  "Observing settings": "Ajustes de observación",
+  "Observing location, event filters & feature longitudes": "Lugar, filtros de eventos y longitudes de rasgos",
+  "Jupiter Events": "Eventos de Júpiter",
+  "Planetary Events · with help from Claude (Anthropic) · original version 27 December 2026": "Planetary Events · con ayuda de Claude (Anthropic) · versión original del 27 de diciembre de 2026",
+  "Data: IMCCE / Observatoire de Paris (MULTI-SAT, Galilean satellite phenomena ephemerides) · BAA / JUPOS (Great Red Spot) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · E5 theory (Lieske) and methods of J. Meeus": "Datos: IMCCE / Observatorio de París (MULTI-SAT, efemérides de fenómenos de los satélites galileanos) · BAA / JUPOS (Gran Mancha Roja) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoría E5 (Lieske) y métodos de J. Meeus",
+  "Surface maps: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)": "Mapas de superficie: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Júpiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)",
+  "← Settings": "← Ajustes"
 }
