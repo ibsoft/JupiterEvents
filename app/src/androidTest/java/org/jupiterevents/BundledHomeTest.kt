@@ -59,6 +59,28 @@ class BundledHomeTest {
   assertEquals("true",js("document.getElementById('jupiterForecastSite').textContent.includes(SITE.name)"))
   assertEquals("[]",js("window.__localErrors"))
  }
+ @Test fun allFourLanguagesReachLocalScreens(){
+  ready()
+  val settings=when(activity.getSharedPreferences("jupiter",0).getString("language","en")){"el"->"Ρυθμίσεις";"fr"->"Réglages";"es"->"Ajustes";else->"Settings"}
+  ui.onNodeWithText(settings,useUnmergedTree=true).performClick()
+  val cases=listOf(
+   listOf("el","Ελληνικά","Ρυθμίσεις","Καιρός","Αναλυτική πρόγνωση","Ιώ","Τοποθεσία"),
+   listOf("fr","Français","Réglages","Météo","Météo détaillée","Io","Lieu"),
+   listOf("es","Español","Ajustes","Tiempo","Pronóstico detallado","Ío","Lugar"),
+   listOf("en","English","Settings","Weather","Forecast explorer","Io","Location")
+  )
+  for(c in cases){
+   ui.waitUntil(30000){ui.onAllNodesWithText(c[1]).fetchSemanticsNodes().size==1}
+   ui.onNodeWithText(c[1]).performScrollTo().performClick()
+   ui.waitUntil(180000){runCatching{js("typeof LANG!=='undefined' && LANG==='${c[0]}' && document.readyState==='complete' && window.jupiterSection==='controls'")}.getOrDefault("loading")=="true"}
+   assertEquals("true",js("document.documentElement.lang==='${c[0]}' && NAMES[1]==='${c[5]}' && t('Lieu')==='${c[6]}'"))
+   ui.onNodeWithText(c[3],useUnmergedTree=true).performClick()
+   ui.waitUntil(30000){js("window.jupiterSection==='forecast' && document.querySelector('#jupiterForecastDashboard h2')?.textContent==='${c[4]}'")=="true"}
+   assertEquals("true",js("window.jupiterSection==='forecast'"))
+   assertEquals("[]",js("window.__localErrors"))
+   ui.onNodeWithText(c[2],useUnmergedTree=true).performClick()
+  }
+ }
  @Test fun firstPageScrollStaysStable(){
   ready()
   js("jnStopPlay();scrollTo({top:500,behavior:'instant'})")

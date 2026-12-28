@@ -145,3 +145,13 @@ Final offline integration run passed: 2 tests, 178.964 s. Checks include all 2,2
 Xiaomi checks: original site/filter/feature controls are embedded directly in Settings; duplicate native location editing and the intermediate controls button are removed. Original localStorage site is authoritative and synchronized to native preferences. Settings scroll reaches language, support and credits. Saved forecast charts have actual plotted pixels, including jet stream and humidity. No fresh weather request or fixture was sent to the phone.
 
 A phone screenshot identified a second issue: global mobile table CSS transformed hourly forecast rows into oversized cards with hidden headings. Hourly details now use a separately styled accessible grid, with visible column labels and horizontal scrolling. Canvas redraws on viewport entry and Weather tab activation. Atlas chips now allow sufficient height for the matching font.
+
+## 0.6.1 — language integration
+
+Removed the forced English fallback for Greek in the embedded WebView. An app-owned language adapter adds Greek to the original language registry, locale and satellite-name tables at serving time; the original HTML asset remains byte-identical. Added all 830 original dictionary keys, including localized (condensed) help, with matching numbered placeholders. Greek additions cover the catalogue/contact dialog, forecast explorer and refresh messages; newly added native Settings headings now have French and Spanish translations. Native Greek text uses the same supplemental dictionary. No network translation is used.
+
+Core tests, APK build and lint passed. The dedicated offline emulator passed `allFourLanguagesReachLocalScreens` (175.069 s), switching through Greek, French, Spanish and English and checking local controls, satellite labels and the Weather dashboard. See `test-results/languages-0.6.1.txt`.
+
+Tonight heading layout: removed layout space reserved by the hidden return-to-tonight button, displayed a localized compact date range beside the heading, and placed observing hours on a separate full-width row. Real Xiaomi screenshots verify the same row in English (`Jupiter tonight`, `Dec 28 – 29`) and Greek (`Ο Δίας απόψε`, `28–29 Δεκ`), with no leading dash or JavaScript errors.
+
+Splash photo frames: matching rounded outer frames and inner image borders, equal card sizes, compact spacing and globe size. Verified all four cards and footer fit without scrolling on Xiaomi. Core tests, build and lint passed after the final layout change.

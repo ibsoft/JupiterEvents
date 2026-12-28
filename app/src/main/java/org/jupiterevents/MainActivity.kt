@@ -117,7 +117,7 @@ private data class Snapshot(val position:Position,val sun:Position,val diameter:
        SettingsScreen(language,red,onLanguage={language=it;prefs.edit().putString("language",it).apply()},onRed={red=it;prefs.edit().putBoolean("red",it).apply()},onEquipment={tab=3})
       }
      }
-     Text("JupiterEvents 0.6.0 · IBSoft\nOffline astronomy • optional online weather",style=MaterialTheme.typography.labelSmall,color=scheme.onSurfaceVariant)
+     Text("JupiterEvents 0.6.1 · IBSoft\nOffline astronomy • optional online weather",style=MaterialTheme.typography.labelSmall,color=scheme.onSurfaceVariant)
     }
     if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
     }

@@ -9,7 +9,7 @@ internal val LocalLanguage=staticCompositionLocalOf{"en"}
 internal object Languages {
  private val maps=ConcurrentHashMap<String,Map<String,String>>()
  fun text(context:Context,text:String,language:String):String {
-  if(language !in listOf("fr","es"))return text
+  if(language !in listOf("el","fr","es"))return text
   val map=maps.getOrPut(language){
    val json=JSONObject(context.assets.open("i18n/$language.json").bufferedReader().use{it.readText()})
    json.keys().asSequence().associateWith{json.getString(it)}

@@ -46,25 +46,25 @@ import androidx.compose.ui.unit.sp
   }else{reveal.snapTo(1f);journey.snapTo(1f)}
  }
  Box(Modifier.fillMaxSize().background(Color.Black)){
-  Column(Modifier.fillMaxSize().systemBarsPadding().verticalScroll(rememberScrollState()).padding(28.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(16.dp)){
-   Box(Modifier.size(210.dp),contentAlignment=Alignment.Center){
+  Column(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal=24.dp,vertical=12.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
+   Box(Modifier.size(180.dp),contentAlignment=Alignment.Center){
     Canvas(Modifier.fillMaxSize()){
      val phase=journey.value*2*Math.PI
      drawOval(Color.White.copy(alpha=.18f*reveal.value),topLeft=Offset(0f,size.height*.36f),size=Size(size.width,size.height*.28f),style=androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
      repeat(3){i->val angle=phase+i*2*Math.PI/3;drawCircle(Color.White.copy(alpha=.7f*reveal.value),2.dp.toPx(),Offset(size.width/2+cos(angle).toFloat()*size.width*.49f,size.height/2+sin(angle).toFloat()*size.height*.14f))}
     }
-   Image(androidx.compose.ui.res.painterResource(R.drawable.jupiter_full_disk),L("Full Jupiter disk · Hubble 2019","Πλήρης δίσκος Δία · Hubble 2019"),Modifier.size(190.dp).graphicsLayer{alpha=reveal.value;scaleX=.9f+.1f*reveal.value;scaleY=scaleX;translationY=(1-reveal.value)*18.dp.toPx()}.clip(CircleShape),contentScale=ContentScale.Fit,colorFilter=if(LocalRed.current)ColorFilter.tint(Color.Red,BlendMode.Modulate)else null)
+   Image(androidx.compose.ui.res.painterResource(R.drawable.jupiter_full_disk),L("Full Jupiter disk · Hubble 2019","Πλήρης δίσκος Δία · Hubble 2019"),Modifier.size(164.dp).graphicsLayer{alpha=reveal.value;scaleX=.9f+.1f*reveal.value;scaleY=scaleX;translationY=(1-reveal.value)*18.dp.toPx()}.clip(CircleShape),contentScale=ContentScale.Fit,colorFilter=if(LocalRed.current)ColorFilter.tint(Color.Red,BlendMode.Modulate)else null)
    }
    Text("Hubble · 27 Jun 2019 · NASA/ESA/A. Simon/M.H. Wong",style=MaterialTheme.typography.labelSmall,color=Color.White)
    Text("JupiterEvents",modifier=Modifier.graphicsLayer{alpha=reveal.value;translationY=(1-reveal.value)*12.dp.toPx()},fontSize=32.sp,color=Color.White);Text(L("Your amateur observatory","Το ερασιτεχνικό σας αστεροσκοπείο"),color=Color.White)
-   Row(horizontalArrangement=Arrangement.spacedBy(12.dp)){LaunchCard("Cassini","jupiter-cassini.jpg",Modifier.weight(1f));LaunchCard(L("Juno · North","Juno · Βορράς"),"jupiter-north.jpg",Modifier.weight(1f))}
-   Row(horizontalArrangement=Arrangement.spacedBy(12.dp)){LaunchCard(L("Juno · South","Juno · Νότος"),"jupiter-south.jpg",Modifier.weight(1f));LaunchCard("Juno · GRS","jupiter-grs.jpg",Modifier.weight(1f))}
+   Row(Modifier.height(IntrinsicSize.Max),horizontalArrangement=Arrangement.spacedBy(12.dp)){LaunchCard("Cassini","jupiter-cassini.jpg",Modifier.weight(1f));LaunchCard(L("Juno · North","Juno · Βορράς"),"jupiter-north.jpg",Modifier.weight(1f))}
+   Row(Modifier.height(IntrinsicSize.Max),horizontalArrangement=Arrangement.spacedBy(12.dp)){LaunchCard(L("Juno · South","Juno · Νότος"),"jupiter-south.jpg",Modifier.weight(1f));LaunchCard("Juno · GRS","jupiter-grs.jpg",Modifier.weight(1f))}
    LinearProgressIndicator(progress={journey.value},modifier=Modifier.width(180.dp).height(2.dp),color=Color.White,trackColor=Color.White.copy(alpha=.12f))
    Text(L("Real NASA spacecraft images · IBSoft","Πραγματικές εικόνες διαστημοσυσκευών NASA · IBSoft"),style=MaterialTheme.typography.labelSmall,color=Color.White)
   }
  }
 }
-@Composable private fun LaunchCard(name:String,asset:String,modifier:Modifier){Surface(modifier,shape=RoundedCornerShape(20.dp),color=Color.Black,contentColor=Color.White){Column{RealPhoto(asset,name,80);Text(name,Modifier.padding(8.dp),color=Color.White);Text(if(asset=="jupiter-grs.jpg")"NASA/JPL/SwRI/MSSS · Björn Jónsson"else if(asset=="jupiter-cassini.jpg")"NASA/JPL/Space Science Institute"else"NASA/JPL/SwRI/MSSS",Modifier.padding(8.dp),style=MaterialTheme.typography.labelSmall,color=Color.White)}}}
+@Composable private fun LaunchCard(name:String,asset:String,modifier:Modifier){Surface(modifier.fillMaxHeight(),shape=RoundedCornerShape(16.dp),border=BorderStroke(1.dp,if(LocalRed.current)Color(0xFF9A4A43)else Color(0xFF64718C)),color=Color.Black,contentColor=Color.White){Column(Modifier.padding(6.dp)){Box(Modifier.clip(RoundedCornerShape(10.dp)).border(1.dp,if(LocalRed.current)Color(0xFF4A1714)else Color(0xFF26335A),RoundedCornerShape(10.dp))){RealPhoto(asset,name,80)};Text(name,Modifier.padding(8.dp),color=Color.White);Text(if(asset=="jupiter-grs.jpg")"NASA/JPL/SwRI/MSSS · Björn Jónsson"else if(asset=="jupiter-cassini.jpg")"NASA/JPL/Space Science Institute"else"NASA/JPL/SwRI/MSSS",Modifier.padding(8.dp).heightIn(min=32.dp),style=MaterialTheme.typography.labelSmall,color=Color.White)}}}
 private data class Band(val code:String,val en:String,val el:String,val y1:Float,val y2:Float,val scienceEn:String,val scienceEl:String,val seeEn:String,val seeEl:String)
 private val belts=listOf(
  Band("NPR","North Polar Region","Βόρεια πολική περιοχή",.05f,.19f,"High-latitude clouds become a complex field of vortices. The planet has no solid surface or polar ice cap.","Στα υψηλά πλάτη τα νέφη σχηματίζουν περίπλοκα πεδία στροβίλων. Δεν υπάρχει στερεή επιφάνεια ή πολικό κάλυμμα πάγου.","Look for grey shading near the northern limb. Earth sees this region strongly foreshortened; individual polar cyclones are spacecraft targets.","Αναζητήστε γκρίζα σκίαση κοντά στο βόρειο χείλος. Η περιοχή φαίνεται έντονα συμπιεσμένη από τη Γη· οι μεμονωμένοι πολικοί κυκλώνες απαιτούν διαστημοσυσκευή."),

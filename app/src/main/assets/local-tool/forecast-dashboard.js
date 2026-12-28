@@ -9,7 +9,7 @@
  function render(){
   queued=false;
   const root=document.getElementById('jupiterForecastDashboard');if(!root)return;
-  const w=words[typeof LANG==='string'?LANG:'en']||words.en;
+  const w=LANG==='el'?words.en.map(jupiterText):(words[typeof LANG==='string'?LANG:'en']||words.en);
   root.querySelectorAll('canvas').forEach(c=>c._forecastObserver?.disconnect());
   root.innerHTML=`<h2>${w[0]}</h2><p class="jd-note">${w[15]}</p>`;
   if(typeof wxValid!=='function'||!wxValid()){root.innerHTML+=`<p class="jd-empty">☁ ${w[14]}</p>`;return;}
@@ -40,7 +40,7 @@
     ctx.font='11px sans-serif';ctx.textBaseline='middle';
     for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4;ctx.strokeStyle='#30435f';ctx.beginPath();ctx.moveTo(38,y(v));ctx.lineTo(width-12,y(v));ctx.stroke();ctx.fillStyle='#b8cce4';ctx.textAlign='right';ctx.fillText(String(Math.round(v)),32,y(v));}
     ctx.textAlign='center';for(let i=0;i<rows.length;i+=Math.max(1,Math.ceil(rows.length/4)))ctx.fillText(clock(rows[i].t),x(i),178);
-    if(!values.length){ctx.fillStyle='#e7bb78';ctx.fillText(({fr:'Aucune donnée du modèle pour cette date',es:'Sin datos del modelo para esta fecha'})[LANG]||'No model data for this date',width/2,80);canvas.dataset.points='0';return;}
+    if(!values.length){ctx.fillStyle='#e7bb78';ctx.fillText(({fr:'Aucune donnée du modèle pour cette date',es:'Sin datos del modelo para esta fecha'})[LANG]||jupiterText('No model data for this date'),width/2,80);canvas.dataset.points='0';return;}
     let points=0;
     series.forEach((s,j)=>{ctx.strokeStyle=colors[j];ctx.fillStyle=colors[j];ctx.lineWidth=2;ctx.beginPath();let pen=false;rows.forEach((r,i)=>{if(!valid(r[s[0]])){pen=false;return;}points++;if(pen)ctx.lineTo(x(i),y(r[s[0]]));else ctx.moveTo(x(i),y(r[s[0]]));pen=true;});ctx.stroke();rows.forEach((r,i)=>{if(valid(r[s[0]])){ctx.beginPath();ctx.arc(x(i),y(r[s[0]]),2,0,2*Math.PI);ctx.fill();}});});canvas.dataset.points=String(points);
    };

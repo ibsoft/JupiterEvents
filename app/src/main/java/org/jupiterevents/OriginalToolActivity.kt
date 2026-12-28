@@ -104,7 +104,7 @@ open class OriginalToolActivity:FeedbackActivity(){
   val signature=listOf("language").joinToString("|"){p.getString(it,"")?:""}+p.getBoolean("red",false)
   if(signature==preferenceSignature)return
   preferenceSignature=signature
-  val language=p.getString("language","en")!!.let{if(it in listOf("fr","es"))it else "en"}
+  val language=p.getString("language","en")!!.let{if(it in listOf("el","fr","es"))it else "en"}
   web.loadUrl("https://$HOST/?planet=jupiter&lang=$language")
  }
  private fun htmlResponse():WebResourceResponse{
@@ -116,12 +116,16 @@ open class OriginalToolActivity:FeedbackActivity(){
   // Seed once, so the original tool retains its own feature and site settings across restarts.
   val init="if(!localStorage.getItem('phemuSite')){localStorage.setItem('phemuSite',${JSONObject.quote(seed.toString())});localStorage.setItem('jupiterNativeSite',${JSONObject.quote(site.toString())});}localStorage.setItem('phemuNight','${if(p.getBoolean("red",false))1 else 0}');"
   val catalogue=assets.open("events-2026-2030.tsv").bufferedReader().use{it.readText()}
-  val adapter="window.jupiterCatalogueTsv="+JSONObject.quote(catalogue)+";\n"+assets.open("local-tool/catalogue-adapter.js").bufferedReader().use{it.readText()}+"\n"+assets.open("local-tool/adapter.js").bufferedReader().use{it.readText()} + "\n" + assets.open("local-tool/forecast-dashboard.js").bufferedReader().use{it.readText()}
+  val languageAdapter="window.jupiterGreek="+assets.open("local-tool/el.json").bufferedReader().use{it.readText()}+";\nwindow.jupiterGreekText="+assets.open("i18n/el.json").bufferedReader().use{it.readText()}+";\n"+assets.open("local-tool/language-adapter.js").bufferedReader().use{it.readText()}
+  val adapter=languageAdapter+"\nwindow.jupiterCatalogueTsv="+JSONObject.quote(catalogue)+";\n"+assets.open("local-tool/catalogue-adapter.js").bufferedReader().use{it.readText()}+"\n"+assets.open("local-tool/adapter.js").bufferedReader().use{it.readText()} + "\n" + assets.open("local-tool/forecast-dashboard.js").bufferedReader().use{it.readText()}
   val csp="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data: https://api.open-meteo.com; frame-src 'none'; object-src 'none'; form-action 'none'; worker-src 'none'"
   val injection="<meta http-equiv=\"Content-Security-Policy\" content=\"$csp\"><script>$init\n$adapter</script>"
   val raw=assets.open("local-tool/index.html").bufferedReader().use{it.readText()};val head=Regex("<head[^>]*>",RegexOption.IGNORE_CASE).find(raw) ?: error("Missing HTML head")
   val html=raw.replaceRange(head.range,head.value+injection).replace("const D = JSON.parse(document.getElementById('data').textContent);", "window.jupiterPrepareCatalogue();\nconst D = JSON.parse(document.getElementById('data').textContent);")
-  return WebResourceResponse("text/html","UTF-8",ByteArrayInputStream(html.toByteArray()))
+  val localizedHtml=html.replace("const LANGS={fr:","window.jupiterPrepareLanguage();\nconst LANGS={el:'Ελληνικά',fr:")
+   .replace("const LOCALE={fr:","const LOCALE={el:'el-GR',fr:")
+   .replace("const NAMES = ({fr:","const NAMES = ({el:{1:'Ιώ',2:'Ευρώπη',3:'Γανυμήδης',4:'Καλλιστώ'},fr:")
+  return WebResourceResponse("text/html","UTF-8",ByteArrayInputStream(localizedHtml.toByteArray()))
  }
  private fun printLocal(){(getSystemService(PRINT_SERVICE) as PrintManager).print("JupiterEvents",web.createPrintDocumentAdapter("JupiterEvents"),PrintAttributes.Builder().build())}
  inner class ExportBridge{
