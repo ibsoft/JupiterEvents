@@ -25,6 +25,8 @@ internal val LocalRed=staticCompositionLocalOf{false}
 @Composable internal fun L(en:String,el:String)=if(LocalGreek.current)el else Languages.text(LocalContext.current,en,LocalLanguage.current)
 @Composable internal fun SettingsScreen(language:String,red:Boolean,onLanguage:(String)->Unit,onRed:(Boolean)->Unit,onEquipment:()->Unit){
  val context=LocalContext.current
+ Button(onClick={org.ibsoft.updates.StoreUpdates.open(context)},modifier=Modifier.fillMaxWidth()){Text(org.ibsoft.updates.Words.get(context,"check"))}
+
  Panel(L("LANGUAGE & DISPLAY","ΓΛΩΣΣΑ ΚΑΙ ΕΜΦΑΝΙΣΗ")){
   Row(horizontalArrangement=Arrangement.spacedBy(12.dp)){FilterChip(language=="en",{onLanguage("en")},label={Text("English")});FilterChip(language=="el",{onLanguage("el")},label={Text("Ελληνικά")})}
   Row(horizontalArrangement=Arrangement.spacedBy(12.dp)){FilterChip(language=="fr",{onLanguage("fr")},label={Text("Français")});FilterChip(language=="es",{onLanguage("es")},label={Text("Español")})}

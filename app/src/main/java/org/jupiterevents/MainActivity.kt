@@ -39,7 +39,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.*
 
-class MainActivity:OriginalToolActivity(){override fun onCreate(savedInstanceState:Bundle?){if(getSharedPreferences("jupiter",0).getBoolean("red",false))setTheme(R.style.JupiterStartingTheme_Red);val splash=installSplashScreen();super.onCreate(savedInstanceState);splash.setOnExitAnimationListener{provider->if(android.animation.ValueAnimator.areAnimatorsEnabled())provider.view.animate().alpha(0f).setDuration(220).withEndAction{provider.remove()}.start()else provider.remove()};setContent{JupiterApp()}}}
+class MainActivity:OriginalToolActivity(){override fun onCreate(savedInstanceState:Bundle?){if(getSharedPreferences("jupiter",0).getBoolean("red",false))setTheme(R.style.JupiterStartingTheme_Red);val splash=installSplashScreen();super.onCreate(savedInstanceState);org.ibsoft.updates.StoreUpdates.start(this);splash.setOnExitAnimationListener{provider->if(android.animation.ValueAnimator.areAnimatorsEnabled())provider.view.animate().alpha(0f).setDuration(220).withEndAction{provider.remove()}.start()else provider.remove()};setContent{JupiterApp()}}}
 internal class LaunchState:androidx.lifecycle.ViewModel(){
  val deadline=android.os.SystemClock.elapsedRealtime()+5800L
  var showing by mutableStateOf(true)

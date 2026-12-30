@@ -4,7 +4,8 @@ Latest tested APK: version 0.6.1, code 13, prepared 28 December 2026.
 
 - `JupiterEvents-0.6.1-debug.apk`: latest installable debug-signed build, matching the Xiaomi update; not production-signed. Android 8.0 (API 26) or newer.
 - `JupiterEvents-0.6.0-debug.apk`: previous build.
-- `SHA256SUMS.txt`: checksums for both APKs.
+- `JupiterEvents-0.6.1-release-unsigned.apk`: non-debuggable release build. Requires the owner’s release signing key before installation or distribution; this file is not an installable signed release.
+- `SHA256SUMS.txt`: checksums for all APKs.
 - `../screenshot/00-splash.png`: updated Xiaomi splash screenshot from this 0.6.1 build. The ten other functionality screenshots were captured with 0.6.0.
 
 0.6.1 adds offline Greek translations to the embedded astronomy tool, event catalogue, weather charts and original Settings controls, and fills missing native Settings headings in French and Spanish. The selected language is shared by the native and embedded screens.

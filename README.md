@@ -59,3 +59,7 @@ Settings embeds the original observing location, display thresholds, event filte
 - [Xiaomi screenshots, including the updated splash](screenshot/README.md)
 
 Version 0.6.1 connects English, Greek, French and Spanish throughout the native and bundled-tool screens. Greek translations, including graph labels, are bundled for offline use.
+
+
+## myPlayStore updates — 2026-12-30
+Automatic daily update checks and a manual Settings action are integrated. See `docs/APP-UPDATES.md` for network/privacy behavior, notification permissions, API contract and rollout. Core features remain offline. Validation is recorded separately in `docs/UPDATER-VERIFICATION.md`.

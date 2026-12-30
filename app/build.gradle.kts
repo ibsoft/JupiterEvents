@@ -6,8 +6,8 @@ android {
         applicationId = "org.jupiterevents"
         minSdk = 26
         targetSdk = 37
-        versionCode = 13
-        versionName = "0.6.1"
+        versionCode = 14
+        versionName = "0.6.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -22,6 +22,7 @@ android {
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
 dependencies {
+ implementation(project(":store-updates"))
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.core.locationbutton:locationbutton-compose:1.0.0-alpha01")
     implementation(project(":core"))

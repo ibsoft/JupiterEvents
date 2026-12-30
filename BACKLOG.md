@@ -11,3 +11,7 @@ Remaining engineering gates:
 - Journal edit/delete, attachments, versioned import/backup and report export.
 - Notification/reminder workflow; comprehensive accessibility and device matrix; Greek terminology review by an observer.
 - Public/commercial data licences, release signing and store/GitHub publication. None authorised or performed in this task.
+
+
+## myPlayStore updates — 2026-12-30
+Automatic daily update checks and a manual Settings action are integrated. See `docs/APP-UPDATES.md` for network/privacy behavior, notification permissions, API contract and rollout. Core features remain offline. Validation is recorded separately in `docs/UPDATER-VERIFICATION.md`.

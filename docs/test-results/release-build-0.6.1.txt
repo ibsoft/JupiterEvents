@@ -1,0 +1,85 @@
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseNativeLibs
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:processReleaseNavigationResources
+> Task :app:parseReleaseLocalResources
+> Task :app:generateReleaseRFile
+> Task :app:javaPreCompileRelease
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:compileReleaseNavigationResources
+
+> Task :app:compileReleaseKotlin
+w: file:///home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt:199:40 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+w: file:///home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt:199:44 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+w: file:///home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt:199:48 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+w: file:///home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt:199:84 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+w: file:///home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/MainActivity.kt:200:20 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+w: file:///home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/NativeNight.kt:63:3 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/src/main/java/org/jupiterevents/WeatherCharts.kt:59:17 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseResources
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:mergeExtDexRelease
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease SKIPPED
+> Task :app:lintVitalRelease SKIPPED
+> Task :app:compressReleaseJavaRes
+> Task :app:mergeReleaseJavaResource
+> Task :app:optimizeReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:generateReleaseLintReportModel
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+> Task :app:lintAnalyzeRelease
+
+> Task :app:lintReportRelease
+Wrote HTML report to file:///home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/build/reports/lint-results-release.html
+Wrote SARIF report to file:///home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/app/build/reports/lint-results-release.sarif
+
+> Task :app:lintRelease
+
+[Incubating] Problems report is available at: file:///home/ioannisb/Documents/Codex/2026-12-28/we-x20/outputs/JupiterEvents/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 44s
+51 actionable tasks: 48 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
